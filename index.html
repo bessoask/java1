@@ -203,12 +203,15 @@
         }
     ]
     
-    function getTasksFromStorage (){
-            let retrievedTasks = JSON.parse(localStorage.getItem("tasks"));
-            tasks = retrievedTasks??[];
-            getTasksFromStorage()
+    function getTasksFromStorage() {
+    let storedTasks = localStorage.getItem("tasks")
+    if (storedTasks) {
+        tasks = JSON.parse(storedTasks)
     }
+}
 
+ getTasksFromStorage()
+ 
 
     function fillTaskONThePage() {
 
